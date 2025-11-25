@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Character Counter</title>
+</head>
+<body>
+
+<textarea id="textBox" rows="4" cols="50" maxlength="100" placeholder="Type here..."></textarea>
+<p id="charCount">Characters left: 100</p>
+
+<script>
+  const textBox = document.getElementById('textBox');
+  const charCount = document.getElementById('charCount');
+  const maxChars = 100;
+
+  textBox.addEventListener('input', () => {
+    const remaining = maxChars - textBox.value.length;
+    charCount.textContent = 'Characters left: ' + remaining;
+
+    
+    if (remaining === 0) {
+      textBox.value = textBox.value.substring(0, maxChars);
+    }
+  });
+</script>
+
+</body>
+</html>
